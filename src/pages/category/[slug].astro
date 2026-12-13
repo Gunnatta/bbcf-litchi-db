@@ -1,0 +1,13 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getCollection } from "astro:content";
+export async function getStaticPaths(){const cs=await getCollection("categories");return cs.map(c=>({params:{slug:c.id},props:{cat:c}}));}
+const {cat}=Astro.props; const cats=await getCollection("categories"); const arts=await getCollection("articles");
+const children=cats.filter(c=>c.data.parent===cat.id).sort((a,b)=>a.data.order-b.data.order);
+const related=arts.filter(a=>cat.data.level==="大項目"?a.data.bigCategory===cat.data.title:cat.data.level==="中項目"?a.data.middleCategory===cat.data.title:a.data.smallCategory===cat.data.title).sort((a,b)=>a.data.order-b.data.order);
+---
+<Layout title={`${cat.data.title} | BBCF ライチ攻略DB`}>
+<div class="crumb"><a href="/">トップ</a> / {cat.data.title}</div><header class="pagehead"><small>{cat.data.level}</small><h1>{cat.data.title}</h1><p>{cat.data.description}</p></header>
+{children.length>0 && <section class="section"><h2>カテゴリー一覧</h2>{children.map(c=><a class="row" href={`/category/${c.id}/`}>{c.data.title}<span>→</span></a>)}</section>}
+<section class="section"><h2>攻略記事（{related.length}）</h2>{related.length?related.map(a=><a class="row" href={`/article/${a.id}/`}><span><b>{a.data.title}</b><small>{a.data.summary || a.data.situation}</small></span><span>→</span></a>):<p class="empty">このカテゴリーの記事はまだありません。</p>}</section>
+</Layout>

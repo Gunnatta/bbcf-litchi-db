@@ -1,0 +1,7 @@
+---
+import "../styles/global.css";
+const { title = "BBCF ライチ攻略データベース" } = Astro.props;
+---
+<!doctype html>
+<html lang="ja"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="description" content="BBCFライチのキャラ対・コンボ・起き攻め・セットプレイ攻略データベース。" /><title>{title}</title></head>
+<body><div class="shell"><nav><a href="/" class="brand">BBCF <small>LICHI DATABASE</small></a><a href="/">トップ</a></nav><main><slot /></main><footer>BBCF LITCHI DATABASE <p>ファンによる非公式攻略データベースです。</p></footer></div></body></html>

@@ -1,0 +1,15 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getCollection, render } from "astro:content";
+export async function getStaticPaths(){const as=await getCollection("articles");return as.map(a=>({params:{slug:a.id},props:{article:a}}));}
+const {article}=Astro.props; const {Content}=await render(article);
+const m=(article.data.youtubeUrl||"").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/); const videoId=m?.[1];
+---
+<Layout title={`${article.data.title} | BBCF ライチ攻略DB`}>
+<div class="crumb"><a href="/">トップ</a> / {article.data.bigCategory} / {article.data.title}</div>
+<header class="pagehead"><small>{article.data.bigCategory}{article.data.middleCategory?` / ${article.data.middleCategory}`:""}</small><h1>{article.data.title}</h1><p>{article.data.summary}</p></header>
+{videoId && <div class="video"><iframe src={`https://www.youtube-nocookie.com/embed/${videoId}`} title={article.data.title} loading="lazy" allowfullscreen></iframe></div>}
+<article class="prose"><Content /></article>
+<div class="meta">{article.data.situation}{article.data.updated?`　更新日：${article.data.updated.toLocaleDateString("ja-JP")}`:""}</div>
+<a class="back" href="/">← トップページへ戻る</a>
+</Layout>

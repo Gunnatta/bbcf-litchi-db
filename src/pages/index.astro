@@ -1,0 +1,12 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getCollection } from "astro:content";
+const cats = (await getCollection("categories")).filter(c => c.data.level === "大項目").sort((a,b)=>a.data.order-b.data.order);
+const arts = await getCollection("articles");
+---
+<Layout>
+<section class="hero"><p>BLAZBLUE CENTRALFICTION</p><h1>BBCF ライチ攻略データベース</h1><div>動画と解説でまとめる、ライチ・フェイ・リンの攻略情報。</div></section>
+<section class="heading"><div><small>CONTENTS</small><h2>攻略カテゴリー</h2></div><p>カテゴリーを選んで情報を探せます。</p></section>
+<div class="grid">{cats.map((c,i)=><a class="card" href={`/category/${c.id}/`}><small>{String(i+1).padStart(2,"0")}</small><h3>{c.data.title}</h3><p>{c.data.description}</p><footer>{arts.filter(a=>a.data.bigCategory===c.data.title).length} 件の記事　→</footer></a>)}</div>
+<section class="about"><h2>このサイトについて</h2><p>ライチのキャラ対・コンボ・起き攻め・セットプレイを、状況別の動画と文章で整理するデータベースです。</p></section>
+</Layout>
