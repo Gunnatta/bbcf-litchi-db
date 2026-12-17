@@ -1,0 +1,80 @@
+
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: categories
+    label: カテゴリー管理
+    type: collection
+    path: src/content/categories
+    filename: "{primary}.md"
+    fields:
+      - name: title
+        label: カテゴリー名
+        type: string
+        required: true
+      - name: level
+        label: 階層
+        type: select
+        options:
+          values:
+            - 大項目
+            - 中項目
+            - 小項目
+      - name: parent
+        label: 親カテゴリー
+        type: string
+      - name: order
+        label: 表示順
+        type: number
+      - name: description
+        label: 説明
+        type: text
+      - name: body
+        label: 本文
+        type: rich-text
+
+  - name: articles
+    label: 攻略記事
+    type: collection
+    path: src/content/articles
+    filename: "{primary}.md"
+    fields:
+      - name: title
+        label: 記事タイトル
+        type: string
+        required: true
+      - name: bigCategory
+        label: 大項目
+        type: select
+        options:
+          values:
+            - キャラ対
+            - コンボ
+            - 起き攻め
+            - セットプレイ
+      - name: middleCategory
+        label: 中項目
+        type: string
+      - name: smallCategory
+        label: 小項目
+        type: string
+      - name: situation
+        label: 状況
+        type: text
+      - name: youtubeUrl
+        label: YouTube動画URL
+        type: string
+      - name: summary
+        label: 概要
+        type: text
+      - name: updated
+        label: 更新日
+        type: date
+      - name: order
+        label: 表示順
+        type: number
+      - name: body
+        label: 攻略解説
+        type: rich-text
