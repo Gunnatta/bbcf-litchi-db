@@ -3,7 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 import { getCollection } from "astro:content";
 export async function getStaticPaths(){const cs=await getCollection("categories");return cs.map(c=>({params:{slug:c.id},props:{cat:c}}));}
 const {cat}=Astro.props; const cats=await getCollection("categories"); const arts=await getCollection("articles");
-const children=cats.filter(c=>c.data.parent===cat.id).sort((a,b)=>a.data.order-b.data.order);
+const children=cats.filter(c=>c.data.parent===cat.id || c.data.parent===cat.data.title).sort((a,b)=>a.data.order-b.data.order);
 const related=arts.filter(a=>cat.data.level==="大項目"?a.data.bigCategory===cat.data.title:cat.data.level==="中項目"?a.data.middleCategory===cat.data.title:a.data.smallCategory===cat.data.title).sort((a,b)=>a.data.order-b.data.order);
 ---
 <Layout title={`${cat.data.title} | BBCF ライチ攻略DB`}>
